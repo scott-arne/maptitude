@@ -1,7 +1,7 @@
 # Maptitude
 
 > **maptitude is retired.** Use `vallis.bio.density` and `vallis.chem.grid`
-> (`pip install vallis-bio`). From 0.7.0, `import maptitude` raises a
+> (`pip install vallis-bio`). From 0.7.0, `import maptitude` emits a
 > `DeprecationWarning` that says so. Nothing else changed from 0.6.5, so
 > existing code keeps working.
 >
@@ -35,7 +35,7 @@
 >
 > The maptitude base exception `MaptitudeError` becomes `vallis.bio.density.Error`
 > for density failures and `vallis.chem.grid.Error` for grid failures. C++ code
-> that used `maptitude::` now uses `vallis::chem::grid::` or
+> that used `Maptitude::` now uses `vallis::chem::grid::` or
 > `vallis::bio::density::`.
 
 High-performance crystallographic electron density computation and scoring for Python.
