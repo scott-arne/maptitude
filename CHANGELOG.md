@@ -5,6 +5,22 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project is pre-1.0: breaking changes may land in a minor release.
 
+## [0.7.0]
+
+The retirement release. maptitude now lives on as `vallis.bio.density` (model
+density and the fit scores, in vallis-bio) and `vallis.chem.grid` (grids, map
+I/O, unit cells and symmetry operators, in vallis-chem). Install both with
+`pip install vallis-bio`. The library's code and numerical behavior are as they
+were in 0.6.5, so existing code keeps working.
+
+### Changed
+
+- `import maptitude` emits a `DeprecationWarning` that says maptitude is
+  retired and names `vallis.bio.density` and `vallis.chem.grid` as the
+  replacements.
+- The README opens with a retirement notice and a table that maps each maptitude
+  header and name to its place in vallis-chem and vallis-bio.
+
 ## [0.6.5]
 
 A test and documentation release. The reservation test now measures two more

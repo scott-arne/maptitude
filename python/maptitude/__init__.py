@@ -38,9 +38,18 @@ import warnings as _warnings
 from importlib import metadata as _metadata
 from pathlib import Path as _Path
 
+# Warn before the (slow) extension load so users see the replacement even if a
+# later import step fails. stacklevel=2 attributes the warning to the importer.
+_warnings.warn(
+    "maptitude is retired; use vallis.bio.density and vallis.chem.grid "
+    "(pip install vallis-bio)",
+    DeprecationWarning,
+    stacklevel=2,
+)
+
 # Version info
-__version__ = "0.6.5"
-__version_info__ = (0, 6, 5)
+__version__ = "0.7.0"
+__version_info__ = (0, 7, 0)
 
 
 _OPENEYE_COMPAT_PRELOAD_PATHS: list[str] = []
