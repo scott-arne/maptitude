@@ -439,7 +439,8 @@ jobs:
             -H "Authorization: Bearer ${{ steps.gcp-auth.outputs.access_token }}" \
             "https://storage.googleapis.com/${{ env.GCS_BUCKET }}/OpenEye-toolkits-${{ env.OPENEYE_VERSION }}-win-x64-MD.zip" \
             -o "${RUNNER_TEMP}/sdk.zip"
-          unzip -q "${RUNNER_TEMP}/sdk.zip" -d "${RUNNER_TEMP}/openeye-extract"
+          # The Windows runner's Git Bash has no unzip.
+          python -m zipfile -e "${RUNNER_TEMP}/sdk.zip" "${RUNNER_TEMP}/openeye-extract"
           rm "${RUNNER_TEMP}/sdk.zip"
           sdk_inner=$(find "${RUNNER_TEMP}/openeye-extract" -maxdepth 1 -mindepth 1 -type d | head -n1)
           echo "OPENEYE_ROOT=${sdk_inner}" >> $GITHUB_ENV
@@ -509,7 +510,7 @@ jobs:
           # 2026-04-27-windows-stable-abi-wrong-python-dll.md
           WHEEL=$(ls dist/maptitude-*.whl)
           TMPDIR=$(mktemp -d)
-          unzip -q "$WHEEL" -d "$TMPDIR"
+          python -m zipfile -e "$WHEEL" "$TMPDIR"
           PYD=$(find "$TMPDIR" -name '_maptitude*.pyd' | head -1)
           if [ -z "$PYD" ]; then
             echo "::error::_maptitude*.pyd not found in wheel"
