@@ -80,7 +80,9 @@ jobs:
       - name: Setup Python environment
         run: |
           ${{ matrix.python }} -m venv /opt/venv
-          echo "/opt/venv/bin" >> $GITHUB_PATH
+          # Set the whole PATH: on the arm runner a $GITHUB_PATH entry replaced
+          # the container's PATH, and the next step could not find sh.
+          echo "PATH=/opt/venv/bin:$PATH" >> $GITHUB_ENV
           /opt/venv/bin/pip install --upgrade pip setuptools wheel
           /opt/venv/bin/pip install scikit-build-core ninja cmake build "swig==${{ env.SWIG_VERSION }}" auditwheel patchelf
 
